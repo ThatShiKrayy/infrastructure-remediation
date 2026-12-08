@@ -29,4 +29,4 @@ Perform destructive recovery tests only in a disposable environment or an approv
 - The NETWORK variable is declared but the network name is hardcoded in the inspect template.
 - The service orders itself after Docker and network-online targets but does not require or start them.
 - The gateway is a single point of failure, and force-recreation can interrupt sessions.
-- Compose configuration and image versions have not yet been supplied; this case study is not a complete deployable stack.
+- The original sanitized [Compose diff](compose/gateway.patch) documents the gateway integration and local PostgreSQL image tag. The full base Compose file, image digest, and local image build provenance are not included; this case study is not a complete deployable stack. The local tag is not proof of immutable image pinning.
