@@ -1,0 +1,8 @@
+[Unit]
+Description=AudioMuse PostgreSQL gateway reconciliation
+After=docker.service network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/audiomuse-gateway-reconcile
+TimeoutStartSec=90
