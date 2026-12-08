@@ -2,7 +2,7 @@
 
 **Incident date:** 2026-12-08
 
-**Publication status:** Case study; implementation pending source review.
+**Publication status:** Case study with sanitized implementation; Compose configuration and raw validation evidence pending.
 
 ## Incident
 
@@ -25,7 +25,17 @@ flowchart LR
 
 ## Recorded validation
 
-The original troubleshooting session recorded a successful authenticated SQL check, restoration of eight of eight remote sessions, a healthy PostgreSQL container, and an enabled and active reconciliation timer. These are observations from the original session, not independently reproduced tests in this repository. Raw logs and implementation files have not yet been published.
+The original troubleshooting session recorded a successful authenticated SQL check, restoration of eight of eight remote sessions, a healthy PostgreSQL container, and an enabled and active reconciliation timer. These are observations from the original session, not independently reproduced tests in this repository. The sanitized implementation is published alongside this document. Raw historical logs have not yet been published.
+
+## Implementation files
+
+- [Reconciliation script](reconcile.sh)
+- [systemd service](systemd/audiomuse-gateway-reconcile.service)
+- [systemd timer](systemd/audiomuse-gateway-reconcile.timer)
+- [HAProxy configuration](gateway/haproxy.cfg)
+- [Validation and deployment notes](VALIDATION.md)
+
+The published configuration uses documentation IP addresses and requires adaptation before deployment.
 
 ## Limitations
 
@@ -34,8 +44,10 @@ The gateway is not a redundant database architecture. Gateway or host failure ma
 ## Publication checklist
 
 - [x] Document incident and recorded recovery observations.
-- [ ] Review and sanitize reconciliation script, service, timer, HAProxy configuration, and relevant Compose changes.
-- [ ] Publish reproducible validation procedure and sanitized evidence.
+- [x] Review and publish sanitized reconciliation script, service, timer and HAProxy configuration.
+- [ ] Review and publish relevant Compose changes.
+- [x] Document suggested validation procedure in [VALIDATION.md](VALIDATION.md).
+- [ ] Publish sanitized historical evidence and independently reproduce tests.
 - [ ] Review licensing of any redistributed upstream material.
 
 ## Engineering disclosure
