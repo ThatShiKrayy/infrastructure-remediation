@@ -9,12 +9,12 @@ Practical reliability engineering through root cause analysis, automated recover
 - systemd service and timer orchestration
 - Operational health checks and regression prevention
 
-## Planned case studies
+## Case studies
 
 | Investigation | Focus |
 | --- | --- |
-| AudioMuse AI PostgreSQL gateway reconciliation | Automated dependency recovery and service health |
-| Container DNS failures | Host and container resolver diagnostics |
+| [AudioMuse AI PostgreSQL gateway reconciliation](case-studies/audiomuse-postgres-gateway/) | Published implementation and incident analysis; historical evidence pending |
+| Container DNS failures | Planned: host and container resolver diagnostics |
 
 ## Case study format
 
