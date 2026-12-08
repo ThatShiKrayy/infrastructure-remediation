@@ -2,7 +2,7 @@
 
 **Incident date:** 2026-12-08
 
-**Publication status:** Case study with sanitized implementation; Compose configuration and raw validation evidence pending.
+**Publication status:** Case study with sanitized implementation; including the original sanitized Compose diff; raw validation evidence pending.
 
 ## Incident
 
@@ -33,6 +33,7 @@ The original troubleshooting session recorded a successful authenticated SQL che
 - [systemd service](systemd/audiomuse-gateway-reconcile.service)
 - [systemd timer](systemd/audiomuse-gateway-reconcile.timer)
 - [HAProxy configuration](gateway/haproxy.cfg)
+- [Original sanitized Compose patch](compose/gateway.patch)
 - [Validation and deployment notes](VALIDATION.md)
 
 The published configuration uses documentation IP addresses and requires adaptation before deployment.
@@ -45,7 +46,7 @@ The gateway is not a redundant database architecture. Gateway or host failure ma
 
 - [x] Document incident and recorded recovery observations.
 - [x] Review and publish sanitized reconciliation script, service, timer and HAProxy configuration.
-- [ ] Review and publish relevant Compose changes.
+- [x] Review and publish relevant Compose changes.
 - [x] Document suggested validation procedure in [VALIDATION.md](VALIDATION.md).
 - [ ] Publish sanitized historical evidence and independently reproduce tests.
 - [ ] Review licensing of any redistributed upstream material.
