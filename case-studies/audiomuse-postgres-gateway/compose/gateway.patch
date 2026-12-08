@@ -1,0 +1,26 @@
+--- docker-compose.yaml.pre-pg-gateway
++++ docker-compose.yaml
+@@ -1,9 +1,20 @@
+ services:
+-  # PostgreSQL database service
+-  postgres:
+-    image: postgres:15-alpine
++
++  postgres-gateway:
++    image: haproxy:3.2-alpine
++    container_name: audiomuse-postgres-gateway
++    restart: unless-stopped
+     ports:
+       - "192.0.2.10:5432:5432"
++    volumes:
++      - ./gateway/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro,z
++    depends_on:
++      postgres:
++        condition: service_healthy
++
++  # PostgreSQL database service
++  postgres:
++    image: audiomuse-postgres:15-pinned-20261112
+     container_name: audiomuse-postgres
+     environment:
+       TZ: "${TZ:-UTC}"
